@@ -9,7 +9,15 @@ function Searchbar({ onSearch }: SearchbarProps) {
 
   return (
     <>
-      <input value={query} onChange={(e) => setQuery(e.target.value)} />
+      <input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "enter") {
+            onSearch(query);
+          }
+        }}
+      />
       <button onClick={() => onSearch(query)}>Search</button>
     </>
   );
