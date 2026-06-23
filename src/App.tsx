@@ -1,5 +1,6 @@
 import Searchbar from "./components/searchbar";
-import UserCard from "./components/UserCard";
+import UserCard from "./components/userCard";
+import RepoList from "./components/repoList";
 import useGithubUser from "./hooks/useGithubUser";
 
 function App() {
@@ -12,7 +13,12 @@ function App() {
 
       {loading && <p className="status">Loading...</p>}
       {error && <p className="status error">{error}</p>}
-      {githubUser && <UserCard user={githubUser} />}
+      {githubUser && (
+        <>
+          <UserCard user={githubUser} />
+          <RepoList repos={repos} />
+        </>
+      )}
     </div>
   );
 }
