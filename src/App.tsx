@@ -2,6 +2,7 @@ import Searchbar from "./components/searchbar";
 import UserCard from "./components/userCard";
 import RepoList from "./components/repoList";
 import useGithubUser from "./hooks/useGithubUser";
+import "./App.css";
 
 function App() {
   const { githubUser, repos, loading, error, search } = useGithubUser();

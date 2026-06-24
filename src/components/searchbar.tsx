@@ -8,18 +8,15 @@ function Searchbar({ onSearch }: SearchbarProps) {
   const [query, setQuery] = useState<string>("");
 
   return (
-    <>
+    <div className="search-bar">
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "enter") {
-            onSearch(query);
-          }
-        }}
+        placeholder="Search a GitHub username..."
+        onKeyDown={(e) => e.key === "Enter" && onSearch(query)}
       />
       <button onClick={() => onSearch(query)}>Search</button>
-    </>
+    </div>
   );
 }
 
